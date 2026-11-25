@@ -14,9 +14,9 @@ budgets, and failure modes.
 | Project | What it is | Evidence |
 |---|---|---|
 | **[FinGround](https://github.com/RudraMantri123/finground)** | Financial RAG over SEC 10-Ks that cites every claim, refuses when the filings can't support an answer, and benchmarks *hallucination*, not just accuracy | LLM judge agrees with human labels at **κ = 0.84**; retrieval regressions **fail CI** |
-| **[ThirdChair](https://github.com/RudraMantri123/thirdchair)** | Real-time voice teammate for meetings: streaming speech-to-text → LLM → text-to-speech, with barge-in | **711 ms p50** end-to-end on-device, with a per-turn latency budget |
+| **[ThirdChair](https://github.com/RudraMantri123/thirdchair)** | Real-time voice teammate for meetings: streaming speech-to-text → LLM → text-to-speech, with barge-in | **711 ms p50** from speech commit to first audio, on-device, with a per-turn latency budget |
 | **[mps-sentry](https://github.com/RudraMantri123/mps-sentry)** | Differential checks for PyTorch's Apple Silicon backend: run on MPS and CPU, flag what float rounding can't explain | Both checks reproduce real bugs from the investigations below |
-| **Hugging Face diffusers** | Root-caused silent miscompute on Apple Silicon | [#14459](https://github.com/huggingface/diffusers/pull/14459), [#14556](https://github.com/huggingface/diffusers/pull/14556), [#14620](https://github.com/huggingface/diffusers/pull/14620) (in review) |
+| **Hugging Face diffusers** | Root-caused silent miscompute on Apple Silicon; plus a dead-code cleanup | [#14459](https://github.com/huggingface/diffusers/pull/14459), [#14556](https://github.com/huggingface/diffusers/pull/14556) (fixes), [#14620](https://github.com/huggingface/diffusers/pull/14620) (cleanup); all open, in review |
 
 ---
 
@@ -36,7 +36,7 @@ budgets, and failure modes.
 
 ### ThirdChair: real-time means failure modes
 
-- Every turn is timed from end of speech to first audible audio: STT, LLM time-to-first-token,
+- Every turn is timed from the speech commit to first audible audio: STT, LLM time-to-first-token,
   TTS first byte, playback, shown as a stacked breakdown with p50/p95.
 - **Nothing hangs:** deadlines on every stage; a slow model says *"One moment."*, a dead cloud
   service falls back to on-device engines, and a timeout apologises and recovers.
