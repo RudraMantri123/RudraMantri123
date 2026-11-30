@@ -13,8 +13,9 @@ budgets, and failure modes.
 
 | Project | What it is | Evidence |
 |---|---|---|
-| **[FinGround](https://github.com/RudraMantri123/finground)** | Financial RAG over SEC 10-Ks that cites every claim, refuses when the filings can't support an answer, and benchmarks *hallucination*, not just accuracy | LLM judge agrees with human labels at **κ = 0.84**; retrieval regressions **fail CI** |
+| **[FinGround](https://github.com/RudraMantri123/finground)** | Financial RAG over SEC 10-Ks that cites every claim, refuses when the filings can't support an answer, and benchmarks *hallucination*, not just accuracy | LLM judge agrees with human labels at **κ = 0.84**; retrieval and faithfulness regressions **fail CI**; traces in self-hosted Langfuse |
 | **[ThirdChair](https://github.com/RudraMantri123/thirdchair)** | Real-time voice teammate for meetings: streaming speech-to-text → LLM → text-to-speech, with barge-in | **711 ms p50** from speech commit to first audio, on-device, with a per-turn latency budget |
+| **[FinExtract](https://github.com/RudraMantri123/finextract)** | 10-K figure extraction to schema-checked JSON: an XBRL-labelled dataset (3,178 passages, 59 companies), a local-model baseline, and a QLoRA fine-tune of Qwen3-8B on a laptop | SFT vs untuned control: numeric field accuracy **+6.8 pts** (95% CI +5.2 to +8.6), hallucination **11.7% → 5.7%** |
 | **[mps-sentry](https://github.com/RudraMantri123/mps-sentry)** | Differential checks for PyTorch's Apple Silicon backend: run on MPS and CPU, flag what float rounding can't explain | Both checks reproduce real bugs from the investigations below |
 | **Hugging Face diffusers** | Root-caused silent miscompute on Apple Silicon; plus a dead-code cleanup | [#14459](https://github.com/huggingface/diffusers/pull/14459), [#14556](https://github.com/huggingface/diffusers/pull/14556) (fixes), [#14620](https://github.com/huggingface/diffusers/pull/14620) (cleanup); all open, in review |
 
